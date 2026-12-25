@@ -2,10 +2,11 @@
 
 [![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.dynatmoce.2026.101695-blue)](https://doi.org/10.1016/j.dynatmoce.2026.101695)
 [![Journal](https://img.shields.io/badge/Journal-Dynamics%20of%20Atmospheres%20and%20Oceans-0072B2)](https://doi.org/10.1016/j.dynatmoce.2026.101695)
+[![Model](https://img.shields.io/badge/Model-CESM%20%2F%20POP2--MASNUM-E66100)](#cesm--pop2-integration--quick-start)
 [![Language](https://img.shields.io/badge/Language-Fortran%2090-734f96)](#repository-structure--code-map)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-This repository provides supplementary Fortran parameterization subroutines, wave–circulation coupling modules, and diagnostic configurations accompanying our paper:
+This repository provides the **CESM / POP2–MASNUM** Fortran parameterization subroutines, wave–circulation coupling modules, and case configuration templates accompanying our paper:
 
 > **Lu, J., Han, G., Sheng, J., Teng, Y., Ji, C., & Qiao, F. (2026).** Wave-induced pressure momentum under background currents and its impact on coastal dynamics. *Dynamics of Atmospheres and Oceans*, **115**, 101695. https://doi.org/10.1016/j.dynatmoce.2026.101695
 
@@ -61,19 +62,25 @@ The reference implementation is provided for the coupled **CESM 1.2.2 / FIO-ESM 
 
 ---
 
-## Porting to Regional & Coastal Ocean Models (ROMS / CROCO / FVCOM / MOM6)
+## CESM / POP2 Integration & Quick Start
 
-To integrate this parameterization into your own regional or coastal ocean circulation model:
+### 1. Applying in CESM / FIO-ESM (`POP2` + `MASNUM` Wave Component)
 
-1. **Compute the dimensionless wave profile (`km_wv`):** Copy or adapt `intact_mixture_km_wv` from [`mwmcor_mod.F90`](./mwmcor_mod.F90), feeding your wave module's (e.g., SWAN, WW3, WAM, or offline wave forcing) significant wave height $H_s$, peak period $T_p$, local water depth $h$, and layer depths $z$.
-2. **Couple with ambient vertical shear:** Follow the vertical shear coupling block in [`vertical_mix.F90`](./vertical_mix.F90) (search for `!---------- end luj momentum flux -----`) to multiply the dimensionless wave profile by local vertical shear magnitude $|\partial \mathbf{U}/\partial z|$ (note unit conversions: POP2 uses CGS `cm` / `cm² s⁻¹`, whereas ROMS/FVCOM/MOM6 typically use MKS `m` / `m² s⁻¹`).
-3. **Update vertical viscosity / diffusivity:** Add the resulting shear-modulated diffusivity to your vertical mixing scheme (e.g., KPP, Mellor–Yamada 2.5, or $k$–$\varepsilon$, as demonstrated in [`vmix_kpp.F90`](./vmix_kpp.F90)).
+1. Create a coupled ocean–wave CESM case (e.g., compset `2000_DATM%NYF_SLND_CICE_POP2_DROF%NYF_SGLC_SWAV`, grid `gx1v6` or regional/high-resolution CESM grid; see [`env_case.xml`](./env_case.xml) and [`env_run.xml`](./env_run.xml)).
+2. Place the modified Fortran source modules ([`mwmcor_mod.F90`](./mwmcor_mod.F90), [`mwmsub_mod.F90`](./mwmsub_mod.F90), [`mwave.F90`](./mwave.F90), [`vertical_mix.F90`](./vertical_mix.F90), [`vmix_kpp.F90`](./vmix_kpp.F90), and [`baroclinic.F90`](./baroclinic.F90)) into your case's `$CASEROOT/SourceMods/src.pop2/` directory.
+3. Copy [`gx1v6_tavg_contents`](./gx1v6_tavg_contents) (which enables 3D `km_wv_cd` and `TLJ_w` diagnostic outputs) and namelist settings ([`user_nl_pop2`](./user_nl_pop2), [`user_nl_cice`](./user_nl_cice)), then build and submit the case.
+
+### 2. Adapting to Other Ocean Components (MOM6 / ROMS / CROCO / FVCOM)
+
+Because CESM3 transitions its ocean component toward MOM6 and coastal researchers also use regional models:
+1. **Dimensionless wave profile (`km_wv`):** Adapt `intact_mixture_km_wv` from [`mwmcor_mod.F90`](./mwmcor_mod.F90) using significant wave height $H_s$, peak period $T_p$, local depth $h$, and layer depth $z$ (from WW3/MASNUM/SWAN or wave forcing).
+2. **Ambient vertical shear coupling:** Multiply `TLJ_w` by resolved vertical shear $|\partial \mathbf{U}/\partial z|$ as implemented in [`vertical_mix.F90`](./vertical_mix.F90) (note unit conversion: POP2 uses CGS `cm` / `cm² s⁻¹`, whereas MOM6/ROMS/FVCOM use MKS `m` / `m² s⁻¹`), and add the resulting diffusivity to KPP or two-equation vertical mixing ([`vmix_kpp.F90`](./vmix_kpp.F90)).
 
 ---
 
 ## Citation
 
-If you use these routines or build upon the theoretical framework in your ocean or coastal model (e.g., CESM/POP2, FIO-ESM, ROMS, CROCO, FVCOM, MOM6), please cite:
+If you use these routines or build upon the theoretical framework in **CESM / POP2, FIO-ESM**, or other global/coastal ocean models, please cite:
 
 ```bibtex
 @article{Lu2026DAO,
