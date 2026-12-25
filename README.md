@@ -114,4 +114,6 @@ If you use these routines or build upon the theoretical framework in **CESM / PO
 ## Contact & License
 
 - **Corresponding / Lead Code Contact:** Jing Lu (`laurajing716@gmail.com`)
+- **Author Academic Homepage & Accepted Manuscript (AAM):** [https://laurajing716.github.io](https://laurajing716.github.io)
+- **ResearchGate Profile:** [https://www.researchgate.net/profile/Jing-Lu-27](https://www.researchgate.net/profile/Jing-Lu-27)
 - **License:** Distributed under the [MIT License](./LICENSE).
