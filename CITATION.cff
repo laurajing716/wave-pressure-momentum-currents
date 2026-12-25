@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use these parameterization routines or build upon this theoretical framework, please cite our accompanying paper below."
+title: "Wave-Induced Pressure Momentum under Background Currents: Parameterization and Diagnostic Routines"
+type: software
+authors:
+  - family-names: Lu
+    given-names: Jing
+    email: laurajing716@gmail.com
+  - family-names: Han
+    given-names: Guoqi
+  - family-names: Sheng
+    given-names: Jinyu
+  - family-names: Teng
+    given-names: Yong
+  - family-names: Ji
+    given-names: Chao
+  - family-names: Qiao
+    given-names: Fangli
+repository-code: "https://github.com/laurajing716/wave-pressure-momentum-currents"
+url: "https://github.com/laurajing716/wave-pressure-momentum-currents"
+license: MIT
+keywords:
+  - wave-current interaction
+  - wave-induced pressure momentum
+  - vertical mixing parameterization
+  - coastal dynamics
+  - ocean circulation modeling
+  - CESM
+  - POP2
+  - MASNUM
+preferred-citation:
+  type: article
+  title: "Wave-induced pressure momentum under background currents and its impact on coastal dynamics"
+  authors:
+    - family-names: Lu
+      given-names: Jing
+    - family-names: Han
+      given-names: Guoqi
+    - family-names: Sheng
+      given-names: Jinyu
+    - family-names: Teng
+      given-names: Yong
+    - family-names: Ji
+      given-names: Chao
+    - family-names: Qiao
+      given-names: Fangli
+  journal: "Dynamics of Atmospheres and Oceans"
+  volume: 115
+  start: "101695"
+  year: 2026
+  doi: "10.1016/j.dynatmoce.2026.101695"
+  publisher:
+    name: "Elsevier"

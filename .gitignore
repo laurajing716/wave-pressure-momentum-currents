@@ -1,0 +1,27 @@
+# Runtime logs and large outputs
+cesm.log*
+*.log
+*.nc
+*.out
+*.err
+
+# Temporary / backup / scratch files
+*.bak
+*~
+New Text Document*
+
+# Compiler & IDE artifacts (Visual Fortran / Visual Studio / GCC / Intel Fortran)
+*.o
+*.mod
+*.obj
+*.exe
+*.opt
+*.plg
+*.dsp
+*.dsw
+*.ncb
+*.suo
+
+# OS metadata
+.DS_Store
+Thumbs.db

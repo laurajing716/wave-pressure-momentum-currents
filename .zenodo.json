@@ -1,0 +1,37 @@
+{
+  "title": "Wave-Induced Pressure Momentum under Background Currents: Parameterization and Diagnostic Routines",
+  "description": "Supplementary Fortran parameterization subroutines, wave-circulation coupling interfaces, and CESM/POP2-MASNUM case configuration files accompanying Lu et al. (2026), 'Wave-induced pressure momentum under background currents and its impact on coastal dynamics', Dynamics of Atmospheres and Oceans, 115, 101695.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    { "name": "Lu, Jing" },
+    { "name": "Han, Guoqi" },
+    { "name": "Sheng, Jinyu" },
+    { "name": "Teng, Yong" },
+    { "name": "Ji, Chao" },
+    { "name": "Qiao, Fangli" }
+  ],
+  "keywords": [
+    "wave-current interaction",
+    "wave-induced pressure momentum",
+    "vertical mixing",
+    "background currents",
+    "coastal dynamics",
+    "ocean modeling",
+    "POP2",
+    "MASNUM",
+    "ROMS",
+    "CROCO",
+    "FVCOM",
+    "MOM6"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.dynatmoce.2026.101695",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

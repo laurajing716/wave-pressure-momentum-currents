@@ -1,0 +1,11 @@
+&modelio
+ diri = '/public1/home/sca2880/cesm_1_2_2/fioesm2_0/case/G_lj-test/bld/ocn'
+ diro = '/public1/home/sca2880/cesm_1_2_2/fioesm2_0/case/G_lj-test/run'
+ logfile = 'ocn.log.220913-002301'
+/
+&pio_inparm
+ pio_numiotasks = -99
+ pio_root = 0
+ pio_stride = -99
+ pio_typename = 'nothing'
+/
