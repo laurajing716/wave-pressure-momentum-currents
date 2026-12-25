@@ -16,11 +16,22 @@ This repository provides the **CESM / POP2–MASNUM** Fortran parameterization s
 
 Standard non-breaking wave-induced mixing ($B_v$) and vortex-force / radiation-stress frameworks generally assume weak or horizontally/vertically uniform ambient flows. However, in strong current regimes (e.g., western boundary currents, tidal jets) and coastal shallow waters, **strong ambient velocity shear actively modulates wave-induced pressure momentum** and alters vertical momentum fluxes as well as tracer mixing profiles.
 
-This parameterization explicitly couples surface wave parameters (significant wave height $H_s$, peak wave period $T_p$, wavenumber $k$, and finite-depth hyperbolic attenuation) with ambient vertical current shear ($\partial \mathbf{U}/\partial z$), enabling ocean general circulation models (OGCMs) and coastal models to:
+This parameterization extends the subsurface wave form-drag framework (Mellor, 2003, 2013) by introducing the **wave–current interaction pressure stress** ($\tau_{\mathrm{Prs\_cw}}$) arising from phase-dependent dynamic pressure variations under vertical shear of the background flow:
 
-1. Capture shear-modulated wave-induced pressure momentum fluxes (`VUFb_wv`, `VVFb_wv`) in the upper ocean and coastal water column.
-2. Diagnose and incorporate background-current-modulated vertical diffusivity (`km_wv_cd`) into K-Profile Parameterization (KPP) or two-equation turbulence closures.
-3. Evaluate wave–current coupling impacts alongside or independently of classical wave-induced mixing ($B_v$).
+$$\tau_{\mathrm{Tot}} = \tau_{\mathrm{Tur\_cur}} + \tau_{\mathrm{Tur\_wv}} + \tau_{\mathrm{Prs\_wnd}} + \tau_{\mathrm{Prs\_cw}}$$
+
+$$\tau_{\mathrm{Prs\_cw}} = C_{d\_\mathrm{prs}} \sqrt{\left(\frac{\partial U}{\partial z} z_r\right)^2 + \left(\frac{\partial V}{\partial z} z_r\right)^2} \left(\frac{\partial U}{\partial z} z_r,\ \frac{\partial V}{\partial z} z_r\right) = K_{M\_\mathrm{cw}} \left(\frac{\partial U}{\partial z},\ \frac{\partial V}{\partial z}\right)$$
+
+where the subsurface wave drag coefficient $C_{d\_\mathrm{prs}}$ (`km_wv` / `TLJ_w` in the code) and wave-induced equivalent roughness $k_s$ at depth $z$ are parameterized as:
+
+$$C_{d\_\mathrm{prs}} = \left[\frac{\kappa}{\ln(30 z_r / k_s)}\right]^2, \qquad k_s = C_1 \frac{(2 a_z)^2}{\lambda}, \qquad a_z = \frac{H_s}{2} \frac{\sinh k(h + z)}{\sinh(kh)}$$
+
+with von Kármán constant $\kappa = 0.4$, reference layer thickness $z_r = 1\ \mathrm{m}$, significant wave height $H_s$, wavelength $\lambda$, wavenumber $k$, water depth $h$, and empirical roughness coefficient $C_1 = 8.0$ (Smith et al., 2011; configurable up to $27.7$ following Grant & Madsen, 1982).
+
+### Key Findings from Coupled POP2–MASNUM Experiments (`gx1v6`, 61 Vertical Layers)
+1. **Magnitude & Vertical Penetration:** Kinematic wave-induced pressure stress reaches up to **$0.86\ \mathrm{m^2\ s^{-2}}$** in the upper ocean (peaking near $15\ \mathrm{m}$) and penetrates deeper ($100\text{–}300\ \mathrm{m}$) in boundary current systems than classical non-breaking wave mixing ($B_v$) alone.
+2. **Reduction of Subsurface Temperature Biases:** Evaluated against PHC3.0 climatology across 11 global sections, subsurface ($20\text{–}60\ \mathrm{m}$) summer temperature mean absolute errors (MAEs) are reduced by up to **$0.99^\circ\mathrm{C}$** in the Tsushima Warm Current (with $K_{M\_\mathrm{cw}}$ contributing ~75–80% of the improvement) and **$0.17^\circ\mathrm{C}\text{–}0.26^\circ\mathrm{C}$** across major western and eastern boundary currents (Kuroshio, Agulhas, East Australian, and Brazil Currents).
+3. **Complementarity with $B_v$:** While $B_v$ excels in open-ocean upper-layer mixing, $K_{M\_\mathrm{cw}}$ dominates in strong-shear boundary current and coastal regimes; combining $B_v + K_{M\_\mathrm{cw}}$ yields optimal global skill.
 
 ---
 
